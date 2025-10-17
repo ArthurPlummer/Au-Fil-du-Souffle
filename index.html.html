@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Au Fil du Souffle</title>
+  <style>
+    /* Reset / base */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      font-size: 16px;
+      line-height: 1.5;
+      width: 90%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: white;
+      color: #333;
+    }
+
+    /* NAV */
+    .nav-bar {
+      display: flex;
+      justify-content: flex-end;
+      padding: 30px;
+      background-color: white;
+      list-style: none;
+    }
+    .nav-bar li { display: flex; }
+    .nav-bar a {
+      text-decoration: none;
+      color: black;
+      padding-left: 20px;
+      font-size: 14px;
+    }
+    .nav-bar a:hover { color: rgb(182,144,90); cursor: pointer; }
+
+    /* SECTIONS / HERO */
+    .section { margin: 3rem 0; padding: 2rem; background-color: white; }
+    .hero-section {
+      background: linear-gradient(to bottom, rgba(220,220,220,0.3), rgba(240,240,240,0.5));
+      padding: 3rem 2rem;
+    }
+    .hero-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      padding: 40px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .hero-top {
+      text-align: center;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    .hero-top h3 {
+      font-size: 1.8em;
+      color: #2c2c2c;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+    .hero-sub {
+      font-size: 1.05em;
+      color: rgb(182,144,90);
+      font-style: italic;
+    }
+
+    .hero-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .hero-title h2 {
+      font-size: 2.2em;
+      margin-bottom: 1rem;
+      color: #2c2c2c;
+      position: relative;
+      display: inline-block;
+      padding-bottom: 10px;
+    }
+    .decor-line {
+      width: 100px;
+      height: 3px;
+      background-color: rgb(182,144,90);
+      margin: 0.5rem auto 0 auto;
+    }
+
+    /* Drop cap + intro paragraphs */
+    .intro {
+      color: #555;
+      line-height: 1.7;
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .dropcap {
+      font-size: 3.5em;
+      line-height: 0.8;
+      float: left;
+      margin: 5px 10px 0 0;
+      color: rgb(182,144,90);
+      font-weight: 400;
+    }
+
+    /* Goals box */
+    .goals-box {
+      margin: 35px 0;
+      padding: 25px;
+      background: #f8fafb;
+      border-left: 4px solid rgb(182,144,90);
+      border-radius: 6px;
+    }
+    .goals-box h4 { font-size: 1.3em; color: #2c2c2c; margin-bottom: 15px; font-weight: 400; }
+    .objectives-list { list-style: none; padding-left: 0; }
+    .objective-item {
+      padding: 6px 0;
+      color: #555;
+      position: relative;
+      padding-left: 36px;
+      line-height: 1.6;
+    }
+    .objective-item .objective-icon {
+      color: rgb(182,144,90);
+      font-size: 1.4em;
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+
+    /* CARDS (services / tarifs) */
+    .tarif-section {
+      background: linear-gradient(to bottom, rgba(200,200,200,0.3), rgba(220,220,220,0.5));
+      padding: 3rem 2rem;
+      margin: 3rem 0;
+    }
+    .tarif-header { text-align: center; margin-bottom: 3rem; }
+    .tarif-header h2 { font-size: 2.2em; margin-bottom: 1rem; color: #2c2c2c; }
+    .tarif-header p { font-size: 1.05em; color: #555; max-width: 800px; margin: 0 auto; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 2rem;
+    }
+    .card {
+      background-color: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+    }
+    .card img { width: 100%; height: 220px; object-fit: cover; }
+    .card-content {
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      text-align: left;
+    }
+    .card h3 { font-size: 1.4em; margin-bottom: 1rem; color: #2c2c2c; }
+    .card p { color: #555; line-height: 1.7; margin-bottom: 1.5rem; flex-grow: 1; }
+    .card span { font-weight: bold; color: #2c2c2c; }
+
+    /* Buttons */
+    .btn { text-decoration: none; display: inline-block; padding: 12px 20px; border-radius: 5px; font-size: 14px; cursor: pointer; border: none; text-align: center; }
+    .btn-primary { background-color: rgb(182,144,90); color: #fff; }
+    .btn-primary:hover { background-color: rgb(162,124,70); }
+    .btn-outline { background: transparent; border: 1px solid #dcdcdc; color: #222; padding:10px 14px; border-radius:6px; }
+    .card .card-actions { align-self: flex-start; margin-top: 8px; }
+
+    /* BENEFITS section (kept similar to original) */
+    .benefits-section {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: linear-gradient(to bottom, rgba(220,220,220,0.5), rgba(200,200,200,0.3));
+      margin-top: 0;
+    }
+    .benefits-section h2 {
+      font-size: 2em;
+      color: #2c2c2c;
+      position: relative;
+      display: inline-block;
+      padding-bottom: 10px;
+      margin-bottom: 3rem;
+    }
+    .benefits-section h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background-color: rgb(182,144,90);
+    }
+    .benefits-content { max-width: 1000px; margin: 0 auto; text-align: left; }
+    .benefits-intro {
+      background: white;
+      padding: 35px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin-bottom: 3rem;
+      line-height: 1.8;
+      color: #555;
+    }
+    .benefits-intro h3 { font-size: 1.6em; color: #2c2c2c; margin-bottom: 1.5rem; font-weight: 400; }
+    .benefits-intro p { margin-bottom: 1.2rem; font-size: 1.05em; }
+    .benefits-intro strong { color: rgb(182,144,90); }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+      margin-top: 2rem;
+    }
+    .benefit-card {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .benefit-card:hover { transform: translateY(-5px); box-shadow: 0 4px 15px rgba(0,0,0,0.15); }
+    .benefit-card h4 { font-size: 1.3em; color: #2c2c2c; margin-bottom: 1rem; font-weight: 500; display: flex; align-items: center; gap: 10px; }
+    .benefit-icon { color: rgb(182,144,90); font-size: 1.3em; }
+    .benefit-card p { color: #666; line-height: 1.7; font-size: 0.98em; }
+
+    .benefits-conclusion {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin-top: 3rem;
+      text-align: center;
+      border-left: 4px solid rgb(182,144,90);
+    }
+    .benefits-conclusion p { color: #555; font-size: 1.05em; line-height: 1.7; font-style: italic; }
+
+    /* ABOUT section */
+    .about-section {
+      background: linear-gradient(to bottom, rgba(220,220,220,0.32), rgba(240,240,240,0.55));
+      padding: 3rem 1.5rem;
+    }
+    .about-container { max-width: 980px; margin: 0 auto; }
+    .about-grid { display: grid; gap: 20px; grid-template-columns: 1fr 360px; align-items: start; }
+    .about-card, .about-side, .values-card { background: #ffffff; color: #0b0b0b; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-radius: 8px; }
+    .about-card { padding: 30px; }
+    .about-card h3 { margin-top: 0; font-weight: 400; color: #2c2c2c; }
+    .lead { color: #222; line-height: 1.75; margin-top: 0.75rem; }
+
+    .about-side { padding: 24px; }
+    .about-side h4 { margin-top: 0; color: #2c2c2c; font-weight: 400; }
+    .about-side ul { margin-top: 12px; color: #222; line-height: 1.8; list-style: none; padding-left: 0; }
+    .about-side li { display:flex; gap:12px; align-items:flex-start; padding:8px 0; }
+
+    .about-side .action-buttons { margin-top:18px; display:flex; gap:8px; }
+    .values-grid {
+      /* make the values grid span the full width of the about-grid */
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 8px;
+      padding: 22px;
+    }
+    .values-grid > div { background:#fff; border-radius:8px; padding:14px; text-align:center; }
+
+    .values-grid h5 { margin:8px 0 6px 0; color:#2c2c2c; }
+    .values-grid p { margin:0; color:#555; font-size:0.95rem; }
+
+    .italic-note { text-align:center; margin-top: 22px; color:#666; font-style:italic; }
+
+    /* Responsiveness */
+    @media (max-width: 992px) {
+      .cards { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 880px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .values-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .cards { grid-template-columns: 1fr; }
+      body { width: 95%; }
+      .benefits-grid { grid-template-columns: 1fr; }
+      .benefits-intro { padding: 25px; }
+      .benefit-card { padding: 20px; }
+    }
+
+    /* Small utilities */
+    .muted { color: #666; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <ul class="nav-bar">
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#a-propos">Qui suis-je</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ACCUEIL / HERO -->
+    <section id="accueil" class="section hero-section">
+      <div class="hero-title">
+        <h2>À propos de l'association</h2>
+        <div class="decor-line" aria-hidden="true"></div>
+      </div>
+
+      <div class="hero-inner">
+        <div class="hero-top">
+          <h3>Au Fil du Souffle</h3>
+          <p class="hero-sub">Sophrologie caycédienne à Bellegarde</p>
+        </div>
+
+        <div>
+          <p class="intro">
+            <span class="dropcap" aria-hidden="true">C</span>
+            réée en 2025 à Bellegarde, l'association Au Fil du Souffle a pour vocation de promouvoir la sophrologie caycédienne et le bien-être accessible à tous, dans une approche humaine, bienveillante et respectueuse du rythme de chacun.
+          </p>
+
+          <p class="intro">
+            Nous proposons des séances collectives au sein de structures partenaires locales — le club de gym, l'association de Gym Volontaire pour Adultes, ou encore des salles mises à disposition par la mairie — afin de rendre la sophrologie accessible à tous les habitants du village et des alentours. Au-delà des séances de groupe, des accompagnements individuels à domicile sont également proposés pour celles et ceux qui souhaitent un suivi plus personnalisé.
+          </p>
+
+          <div class="goals-box" role="region" aria-label="Nos objectifs">
+            <h4>Nos objectifs</h4>
+            <ul class="objectives-list">
+              <li class="objective-item"><span class="objective-icon" aria-hidden="true">🌿</span>Aider chacun à mieux gérer le stress et les émotions</li>
+              <li class="objective-item"><span class="objective-icon" aria-hidden="true">🌿</span>Renforcer la confiance en soi</li>
+              <li class="objective-item"><span class="objective-icon" aria-hidden="true">🌿</span>Favoriser l'équilibre entre corps et esprit</li>
+              <li class="objective-item"><span class="objective-icon" aria-hidden="true">🌿</span>Développer une présence apaisée à soi et au monde</li>
+            </ul>
+          </div>
+
+          <p class="intro">
+            Au Fil du Souffle s'inscrit dans une démarche de prévention, de bien-être et d'harmonie. Nous mettons l'accent sur la convivialité et le partage, en lien avec les valeurs de la vie associative et de la communauté bellegardaise.
+          </p>
+
+          <div class="muted" style="clear:both; margin-top:35px; padding-top:20px; border-top:1px solid #e0e0e0; color:#666; font-style:italic;">
+            <p>Séances ouvertes aux enfants dès 7 ans et aux adultes</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES / TARIFS -->
+    <section id="services" class="tarif-section">
+      <div class="tarif-header">
+        <h2>Nos tarifs</h2>
+        <p>Nous vous proposons des tarifs adaptés pour tous nos services de sophrologie, afin de rendre le bien-être accessible à chacun.</p>
+      </div>
+
+      <div class="cards" role="list">
+        <article class="card" role="listitem">
+          <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600&h=400&fit=crop" alt="Séances individuelles">
+          <div class="card-content">
+            <h3>Séances individuelles</h3>
+            <p>Pour les séances individuelles, nous proposons un tarif de <span>50€</span> par séance. Ces séances sont idéales pour un accompagnement personnalisé adapté à vos besoins spécifiques.</p>
+            <div class="card-actions"><a class="btn btn-primary" href="#contact">Consulter les tarifs</a></div>
+          </div>
+        </article>
+
+        <article class="card" role="listitem">
+          <img src="https://images.unsplash.com/photo-1518176258769-f227c798150e?w=600&h=400&fit=crop" alt="Séances de groupe">
+          <div class="card-content">
+            <h3>Séances de groupe</h3>
+            <p>Les séances de groupe sont disponibles au tarif de <span>30€</span> par personne pour les non-adhérents. Pour les adhérents, un forfait annuel de <span>200€</span> permet de participer à une séance par semaine, hors vacances scolaires.</p>
+            <div class="card-actions"><a class="btn btn-primary" href="#contact">Adhérer maintenant</a></div>
+          </div>
+        </article>
+
+        <article class="card" role="listitem">
+          <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=600&h=400&fit=crop" alt="Forfaits">
+          <div class="card-content">
+            <h3>Forfaits</h3>
+            <p>Nous proposons également un forfait de <span>5 séances</span> au prix de <span>200€</span> pour nos adhérents, vous permettant de bénéficier d'un suivi sur le long terme.</p>
+            <div class="card-actions"><a class="btn btn-primary" href="#contact">Nous contacter</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section class="benefits-section">
+      <h2>🌿 Les bienfaits de la sophrologie</h2>
+
+      <div class="benefits-content">
+        <div class="benefits-intro">
+          <h3>La sophrologie caycédienne</h3>
+          <p>La sophrologie caycédienne est une <strong>technique psycho-corporelle</strong> fondée dans les années 1960 par le Dr Alfonso Caycedo, neuropsychiatre. Elle repose sur la <strong>respiration consciente</strong>, la <strong>relaxation dynamique</strong> et la <strong>visualisation positive</strong>.</p>
+          <p>Son objectif est d'harmoniser le <strong>corps</strong>, le <strong>mental</strong> et les <strong>émotions</strong> pour permettre à chacun de développer une conscience plus sereine et équilibrée de soi.</p>
+          <p>Accessible à tous, la sophrologie aide à <strong>mieux gérer le stress</strong>, à <strong>renforcer la confiance en soi</strong> et à <strong>retrouver un état de calme et d'équilibre intérieur</strong>.</p>
+        </div>
+
+        <div class="benefits-grid">
+          <div class="benefit-card">
+            <h4><span class="benefit-icon">💆</span> Gestion du stress</h4>
+            <p>La sophrologie vous aide à identifier et réguler vos tensions, à apaiser votre mental et à retrouver un état de calme intérieur face aux situations stressantes du quotidien.</p>
+          </div>
+
+          <div class="benefit-card">
+            <h4><span class="benefit-icon">💪</span> Confiance en soi</h4>
+            <p>Grâce aux exercices de visualisation positive et de relaxation, vous développez une meilleure estime de vous-même et renforcez votre capacité à affronter les défis avec sérénité.</p>
+          </div>
+
+          <div class="benefit-card">
+            <h4><span class="benefit-icon">🧘</span> Équilibre corps-esprit</h4>
+            <p>La pratique régulière favorise l'harmonie entre votre corps et votre esprit, vous permettant de mieux écouter vos sensations et d'être pleinement présent à vous-même.</p>
+          </div>
+
+          <div class="benefit-card">
+            <h4><span class="benefit-icon">😌</span> Sérénité au quotidien</h4>
+            <p>Vous apprenez à développer une présence apaisée à vous et au monde, à vivre l'instant présent avec conscience et à cultiver un état de bien-être durable.</p>
+          </div>
+        </div>
+
+        <div class="benefits-conclusion">
+          <p>C'est une méthode douce, progressive et respectueuse, qui s'adapte à chaque personne, selon ses besoins et son rythme.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="a-propos" class="section about-section">
+      <div class="about-container">
+        <h2 style="text-align:center; margin-bottom:1rem; color:#2c2c2c;">Qui suis-je</h2>
+
+        <div class="about-grid">
+          <article class="card about-card" aria-labelledby="about-title">
+            <h3 id="about-title">Nassira Zaouya — Présidente & fondatrice</h3>
+
+            <p class="lead">
+              Je suis <strong>Nassira Zaouya</strong>, présidente et fondatrice de l'association <em>Au Fil du Souffle</em>, créée à Bellegarde en 2025. Formée à la sophrologie caycédienne, j'accompagne enfants et adultes pour développer une présence apaisée, une meilleure relation à soi et des outils concrets pour le quotidien.
+            </p>
+
+            <p>
+              Ma pratique met l'accent sur la <strong>respiration consciente</strong>, la relaxation dynamique et la visualisation positive. J'interviens en séances collectives, en ateliers et en accompagnements individuels, avec l'objectif de rendre la sophrologie accessible et bienveillante pour tous.
+            </p>
+
+            <div style="margin-top:18px; padding:18px; background:#fbfcfd; border-left:4px solid rgb(182,144,90); border-radius:6px;">
+              <h4 style="margin:0 0 8px 0; color:#2c2c2c; font-weight:400;">Formations & axes</h4>
+              <p style="margin:0; color:#555; line-height:1.6;">Formation continue en communication bienveillante, relaxation sonore et santé émotionnelle — pour enrichir les ateliers proposés au sein de l'association.</p>
+            </div>
+          </article>
+
+          <aside class="card about-side" aria-labelledby="side-title">
+            <h4 id="side-title">Domaines d'accompagnement</h4>
+
+            <ul>
+              <li><span style="font-size:1.2em; line-height:1;">🌿</span><div>Gérer le stress du quotidien</div></li>
+              <li><span style="font-size:1.2em; line-height:1;">🌙</span><div>Améliorer le sommeil et la concentration</div></li>
+              <li><span style="font-size:1.2em; line-height:1;">💪</span><div>Renforcer la confiance en soi</div></li>
+              <li><span style="font-size:1.2em; line-height:1;">🤝</span><div>Favoriser une meilleure harmonie familiale et personnelle</div></li>
+            </ul>
+
+            <div class="action-buttons">
+              <a class="btn btn-primary" href="#services">Voir nos tarifs</a>
+              <a class="btn btn-outline" href="#contact">Contactez-nous</a>
+            </div>
+          </aside>
+
+          <div class="values-grid card" aria-hidden="true">
+            <div>
+              <div style="font-size:1.4rem;">✨</div>
+              <h5>Écoute</h5>
+              <p>Accueillir chacun avec bienveillance.</p>
+            </div>
+
+            <div>
+              <div style="font-size:1.4rem;">🌸</div>
+              <h5>Simplicité</h5>
+              <p>Adapter les techniques au rythme de chaque personne.</p>
+            </div>
+
+            <div>
+              <div style="font-size:1.4rem;">🌿</div>
+              <h5>Partage</h5>
+              <p>Faire découvrir les bienfaits du souffle et de la présence à soi.</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="italic-note">Séances ouvertes aux enfants dès 7 ans et aux adultes.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <section id="contact" class="section"></section>
+  </footer>
+</body>
+</html>
